@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wahyu — Web Developer & Desainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== WARNA & UKURAN: ubah di sini untuk mengganti tampilan seluruh web ===== */
+:root{
+  --bg:#090d16; --surface:#111826; --surface2:#172033; --text:#e9edf5; --muted:#97a2b8;
+  --line:#222c40; --accent:#f2b45a; --accent-ink:#1a1204; --glow:rgba(242,180,90,.14);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --maxw:880px; color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.7}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(9,13,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+nav ul a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;padding:110px 0 90px}
+.hero::before{content:"";position:absolute;inset:-60px -20% auto auto;width:560px;height:560px;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;z-index:-1}
+.status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;color:var(--muted);margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(2.5rem,7.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:0 0 24px;max-width:15ch}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:54ch;margin:0 0 36px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+
+section{padding:76px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 12px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 40px}
+
+/* Tentang */
+.about{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+.photo{aspect-ratio:4/5;border-radius:16px;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);display:grid;place-items:center;font-size:3.5rem;font-weight:800;color:var(--accent);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about p{margin:0 0 16px;max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.facts div{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.facts b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.facts span{font-weight:600}
+
+/* Layanan */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.service{padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.service h3{margin:0 0 8px;font-size:1.1rem;color:var(--accent)}
+.service p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* Proyek */
+.project{display:grid;grid-template-columns:90px 1fr;gap:24px;text-decoration:none;padding:28px 0;border-bottom:1px solid var(--line)}
+.project:first-of-type{border-top:1px solid var(--line)}
+.project time{color:var(--muted);font-size:15px;padding-top:3px}
+.project h3{margin:0 0 6px;font-size:1.25rem;transition:color .2s}
+.project:hover h3{color:var(--accent)}
+.project p{margin:0 0 12px;color:var(--muted);max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.tags li{list-style:none;font-size:13px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--text)}
+
+/* Keahlian */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.skills h3{font-size:1rem;margin:0 0 8px}
+.skills p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* Kontak */
+.contact{text-align:left}
+.contact h2{font-size:clamp(1.9rem,5vw,2.8rem);letter-spacing:-.03em;max-width:18ch}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  .about{grid-template-columns:1fr;gap:28px}.photo{max-width:200px}
+  .project{grid-template-columns:1fr;gap:4px}
+  nav ul{gap:14px;font-size:14px}.hero{padding:70px 0 56px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Navigasi utama">
+      <a class="brand" href="#atas">WAHYU</a>
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="wrap">
+    <!-- HERO: ganti nama & deskripsi -->
+    <div class="hero">
+      <div class="status"><span class="dot"></span>Tersedia untuk proyek baru</div>
+      <h1>saya bisa membuat tampilan web yang bisa anda pertimbangkan lagi.</h1>
+      <p>WAHYU, web developer dari Bali. yang siap melayani anda kapan saja.</p>
+      <div class="btns">
+        <a class="btn primary" href="#kontak">Ajak saya bekerja sama</a>
+        <a class="btn" href="#proyek">Lihat karya saya</a>
+      </div>
+    </div>
+
+    <!-- TENTANG: ganti teks, dan ganti "NK" dengan <img src="fotomu.jpg" alt="Foto Nama Kamu"> -->
+    <section id="tentang">
+      <h2>Tentang saya</h2>
+      <p class="lead">sedikit cerita tentang saya.</p>
+      <div class="about">
+        <div class="photo" aria-label="Foto profil">NK</div>
+        <div>
+          <p>saya awalnya hanya mencoba join di bidangh ini tetapi semakin lama saya berada di bidang ini saya sangat tertarik di bidang ini.</p>
+          <p></p>
+          <div class="facts">
+            <div><b>Lokasi</b><span>Bali, Indonesia</span></div>
+            <div><b>Fokus</b><span>website developer</span></div>
+            <div><b>Bahasa</b><span>Indonesia, inggris (masih belajar)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN: yang bisa klien pesan darimu -->
+    <section id="layanan">
+      <h2>Yang bisa saya kerjakan</h2>
+      <p class="lead">yang paling diminati biasanya.</p>
+      <div class="services">
+        <div class="service"><h3>website portofolio</h3><p>Company profile dan landing page yang jelas, cepat, dan nyaman dilihat.</p></div>
+        <div class="service"><h3>Desain tampilan</h3><p>design yang rapi dan enak untuk kamu baca</p></div>
+        <div class="service"><h3>Perbaikan website</h3><p>Merapikan, atau menambah fitur di website yang sudah ada.</p></div>
+      </div>
+    </section>
+
+    <!-- PROYEK: salin satu blok <a class="project"> untuk menambah proyek -->
+    <section id="proyek">
+      <h2>Karya pilihan</h2>
+      <p class="lead"> proyek yang pernah saya kerjakan.</p>
+      <a class="project" href="#">
+        <time>2026</time>
+        <div>
+          <h3>petit klinik</h3>
+          <p>jadi disini saya dan beberapa teman saya di tugaskan untuk membuat web diagnosa dan hasilnya bagi clien lumayan memuaskan</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </div>
+      </a>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+      <h2>Keahlian</h2>
+      <div class="skills">
+        <div><h3>Frontend</h3><p>HTML, CSS(masi tahap memahami lebih lanjut), Java (masi tahap memahami lebih lanjut), React</p></div>
+        <div><h3>Desain</h3><p>Figma, tata letak, tipografi</p></div>
+        <div><h3>Alat</h3><p>Git, VS Code,antigravity</p></div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="contact">
+      <h2>Punya proyek? Mari ngobrol.</h2>
+      <p class="lead">Ceritakan kebutuhanmu lewat email atau WhatsApp. Saya biasanya membalas dalam 1 hari.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:email@kamu.com">wahyusamanjaya23@gmail.com</a>
+        <a class="btn" href="https://wa.me/081949774636">WhatsApp</a>
+        <a class="btn" href="#">LinkedIn</a>
+        <a class="btn" href="#">GitHub</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 WAHYU</div></footer>
+</body>
+</html>
